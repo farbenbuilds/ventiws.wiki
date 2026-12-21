@@ -17,6 +17,14 @@ ventiws connects a Node.js WebSocket application to a native Zig frame codec. It
 | Tune the wire format | [Compression](https://github.com/farbenbuilds/ventiws/wiki/Compression) | Understand negotiation, thresholds and fragmentation |
 | Investigate a failure | [Close and Errors](https://github.com/farbenbuilds/ventiws/wiki/Close-and-Errors) · [Logging](https://github.com/farbenbuilds/ventiws/wiki/Logging) · [Troubleshooting](https://github.com/farbenbuilds/ventiws/wiki/Troubleshooting) | Identify the layer that failed and gather reproducible evidence |
 
+## Run an example
+
+- [Node.js echo client and server](https://github.com/farbenbuilds/ventiws/wiki/Vanilla-Node)
+- [Bun client with a ventiws server](https://github.com/farbenbuilds/ventiws/wiki/Bun)
+- [Effect RPC and streaming](https://github.com/farbenbuilds/ventiws/wiki/Effect-RPC)
+- [Express sessions and authenticated upgrades](https://github.com/farbenbuilds/ventiws/wiki/Express-Sessions)
+- [Hono routing](https://github.com/farbenbuilds/ventiws/wiki/Hono)
+
 ## Work on the library
 
 Read [Native Bindings and Architecture](https://github.com/farbenbuilds/ventiws/wiki/Native-Bindings-and-Architecture) before changing the boundary between Node and Zig. [Testing and Autobahn](https://github.com/farbenbuilds/ventiws/wiki/Testing-and-Autobahn) explains which checks exercise each route. [Performance](https://github.com/farbenbuilds/ventiws/wiki/Performance) covers measurement and comparison. [Contributing](https://github.com/farbenbuilds/ventiws/wiki/Contributing) takes a change through review and wiki maintenance.

@@ -10,7 +10,14 @@
 - [Server Guide](https://github.com/farbenbuilds/ventiws/wiki/Server-Guide)
 - [Client Guide](https://github.com/farbenbuilds/ventiws/wiki/Client-Guide)
 - [Handshake and Upgrade](https://github.com/farbenbuilds/ventiws/wiki/Handshake-and-Upgrade)
-- [Hono](https://github.com/farbenbuilds/ventiws/wiki/Hono)
+
+**Examples**
+
+- [Node.js echo client and server](https://github.com/farbenbuilds/ventiws/wiki/Vanilla-Node)
+- [Bun client with a ventiws server](https://github.com/farbenbuilds/ventiws/wiki/Bun)
+- [Effect RPC and streaming](https://github.com/farbenbuilds/ventiws/wiki/Effect-RPC)
+- [Express sessions and authenticated upgrades](https://github.com/farbenbuilds/ventiws/wiki/Express-Sessions)
+- [Hono routing](https://github.com/farbenbuilds/ventiws/wiki/Hono)
 
 **Handle traffic**
 
