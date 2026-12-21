@@ -25,7 +25,7 @@ The public server defaults to 16,384 fragments per message. A 4 MiB message spli
 
 The [public echo target on main](https://github.com/farbenbuilds/ventiws/blob/main/tests/autobahn/echo-server.mjs) opts into 65,537 fragments. The default stays 16,384 and the compiled ceiling is 65,537. Setting `maxFragments: 0` selects the compiled ceiling. The target runs the built public package with `perMessageDeflate: true` and the default 100 MiB `maxPayload`.
 
-The [PR #83 action run](https://github.com/farbenbuilds/ventiws/actions/runs/50773204526) splits the suite across four matrix jobs: 301 core cases, 90 in group 12, 54 in groups 13.1 through 13.3 and 72 in groups 13.4 through 13.7. A missing report or a container exit with zero cases leaves coverage incomplete.
+The [PR #83 action run](https://github.com/farbenbuilds/ventiws/actions/runs/50773204526) splits the suite across four matrix jobs: 301 core cases, 90 in group 12, 54 in groups 13.1 through 13.3 and 72 in groups 13.4 through 13.7. A missing report or a container exit with zero cases leaves coverage incomplete. The action passes `PYPY_GC_NURSERY=4MB` to the testsuite container: PyPy sizes its GC nursery from CPU cache, and large-cache 8 GiB runners otherwise exhaust memory and SIGKILL the container (exit 137) in the compression groups.
 
 ## Read a conformance report
 
