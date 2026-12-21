@@ -42,6 +42,15 @@ Check the affected workspace before reviewing the lockfile. A root dependency ch
 
 The configuration assigns updates to Coder-Blue and applies `release:skip`. Check the labels before merging. After a security fix lands, confirm that GitHub marked the alert fixed. [PR #84](https://github.com/farbenbuilds/ventiws/pull/84) updated the Vite development dependency to 8.3.7 through the root lockfile.
 
+## Coordinate an agent-assisted change
+
+Use the [agent directory](https://github.com/farbenbuilds/ventiws/blob/dabaaa767bc2b465ff7054fd3809f082cb409104/AGENT_DIRECTORY.md) from [PR #99](https://github.com/farbenbuilds/ventiws/pull/99) to find the matching roles in Codex, OpenCode, Claude Code and Antigravity. The configuration lives in the checkout. Run `sh scripts/check_graphify_integrations.sh` there to check the project files. To confirm a running client can reach the graph, ask it to trace a relationship you know, such as a public send call reaching the codec.
+
+1. Ask the Architect to identify the observable behavior, affected files and verification commands.
+2. Give each file one Developer. Write a failing test first. For a compatibility change, exercise the same scenario with the pinned version of `ws`.
+3. Have an independent Reviewer inspect the diff and the failure the test reproduces. Return findings to the Developer.
+4. Have the Integrator check the combined result, record which commands passed and update the affected wiki pages. Include the relevant guide in the pull request so a human reviewer can check it against the code.
+
 ## Keep the wiki current
 
 After every update, compare the affected guides with the merged behavior. Refresh instructions, examples, error descriptions and platform tables where needed. Verify the rendered links and commands. Label development-only material explicitly. A planned dependency migration belongs in a change proposal until the code and release support it.
