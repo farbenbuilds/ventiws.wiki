@@ -4,20 +4,20 @@ WebSocket compression begins during the HTTP upgrade. A client offers `permessag
 
 ## Which native implementation runs?
 
-The published rc.6 package loads the codec addon. Its [compression wrapper](https://github.com/farbenbuilds/ventiws/blob/v1.0.0-rc.6/src/engine/codec/compression.zig) calls libdeflate directly. Node handles the HTTP upgrade and the socket. The addon handles compression and decompression.
+The current package loads the codec addon, which uses Tachyon's native RFC 7692 codec (`src/engine/codec/{deflate,inflate}.zig`) over Zig's standard DEFLATE implementation. Node handles the HTTP upgrade and the socket; the addon handles compression and decompression. The development engine addon uses the same Tachyon codec through `src/engine/server/compression.zig`.
 
-The Tachyon migration is under development. A test of the development server exercises a different path from a test of the public package. To check what users receive, build the codec-only addon and exercise the public client and server against an independent peer such as `ws`. Check the negotiated parameters, decoded bytes and close behavior for messages over the configured limit.
+To check what users receive, build the codec-only addon and exercise the public client and server against an independent peer such as `ws`. Check the negotiated parameters, decoded bytes and close behavior for messages over the configured limit.
 
 ## Defaults and negotiation
 
 The public client offers compression by default. The public server defaults to disabled. Enable `perMessageDeflate` on the server for a negotiated exchange. After `open`, inspect `extensions` on both ends before drawing conclusions from message sizes.
 
-The rc.6 codec uses one-shot compression. It negotiates independent compression contexts for the two directions. A message does not rely on a dictionary retained from the preceding message. Repeated small records may therefore compress less effectively than they would with a shared history.
+The codec declines context takeover in both directions: every message starts from an independent compression context, so a message does not depend on a dictionary retained from the preceding message. Both `server_no_context_takeover` and `client_no_context_takeover` are written and required. Repeated small records may therefore compress less effectively than they would with shared history.
 
 | Peer requirement | What to expect |
 | --- | --- |
-| Server compression window below 15 bits | The implementation cannot promise a smaller server window. Check negotiation failure or rejection before investigating payloads. |
-| Legal smaller client window | A server can accept that client offer. The client and server window parameters constrain different directions. |
+| Server compression window 8..15 bits | Every legal RFC 7692 window is supported and echoed. Tachyon emits stored blocks for 8..14 and uses Zig's standard compressor at 15. |
+| Legal client window | A server accepts any legal client offer; an offered numeric `client_max_window_bits` is echoed when the server sets no override, matching `ws`. The client and server window parameters constrain different directions. |
 | Outbound fragmented message | The send path skips compression across the fragments. |
 | Inbound fragmented compressed message | The receive path supports decoding and reassembly. |
 

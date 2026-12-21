@@ -1,6 +1,6 @@
 # Native bindings and architecture
 
-This page describes the rc.6 package. A contributor checkout can build two native artifacts from the same source tree. Only one is required by a deployed application.
+This page describes the current package. A contributor checkout can build two native artifacts from the same source tree. Only one is required by a deployed application.
 
 ## Follow a received message
 
@@ -15,8 +15,8 @@ This division lets application code keep Node request objects, TLS settings and 
 
 | Artifact | Where it runs | What it exercises |
 | --- | --- | --- |
-| `ventiws.node` | Published platform binding and local builds | Codec used by the public client and server |
-| `ventiws-engine.node` | Development checkout | Native listener, connection handling, event queues and socket operations used by engine tests and benchmarks |
+| `ventiws.node` | Published platform binding and local builds | Tachyon-backed codec used by the public client and server; 371,256 bytes / 362.6 KiB (ReleaseSafe x86_64-linux) |
+| `ventiws-engine.node` | Development checkout | Tachyon-backed native listener, connection handling, event queues and socket operations used by engine tests and benchmarks; 5,515,088 bytes / 5.26 MiB |
 
 The release build excludes the development engine. A successful public import is insufficient evidence that the experimental listener works, and a native benchmark cannot establish the throughput of the public API.
 
@@ -24,10 +24,10 @@ The release build excludes the development engine. A successful public import is
 
 `engineLimits()` reads compiled capacities from the installed codec artifact. It exposes both engine capacities and codec ceilings. A ceiling is the largest configurable value. A default is what applies when you omit the option.
 
-| Quantity | rc.6 behavior |
+| Quantity | Current behavior |
 | --- | --- |
 | `maxPayload` | Public default 100 MiB. `maxPayloadBytes` gives the compiled ceiling. |
-| `maxFragments` | Public default 16,384. The identically named field on the limits record gives the ceiling. |
+| `maxFragments` | Public default 16,384. The compiled ceiling is 65,537, which the Autobahn echo target opts into for the 4 MiB / 64-byte case. |
 | `maxBufferedChunks` | Public default 262,144 retained reads. This counts chunks, not bytes. |
 | `messageBytes` and `frameBytes` | Development engine storage sizes. The 64 KiB message bound applies to this route. |
 | `inboundSlots` and `outboundSlots` | Counts of native queue entries. They are unrelated to the number of application subscribers. |
@@ -46,4 +46,4 @@ For `maxPayload` and `maxFragments`, zero selects the compiled ceiling. For `max
 
 Install dependencies for the target operating system, architecture and libc. Copying a host's native dependencies into an unrelated image can select the wrong binary. Windows and Linux arm64 musl are outside this release matrix.
 
-The [transport decision](https://github.com/farbenbuilds/ventiws/blob/main/docs/adr/0001-transport-and-framing-ownership.md), [public addon decision](https://github.com/farbenbuilds/ventiws/blob/main/docs/adr/0003-codec-only-public-addon.md) and [platform definitions](https://github.com/farbenbuilds/ventiws/blob/main/src/builds/platforms.zig) explain the design. Consult the checked-out manifest when working on a newer migration branch.
+The [transport decision](https://github.com/farbenbuilds/ventiws/blob/main/docs/adr/0001-transport-and-framing-ownership.md), [public addon decision](https://github.com/farbenbuilds/ventiws/blob/main/docs/adr/0003-codec-only-public-addon.md), [Tachyon migration decision](https://github.com/farbenbuilds/ventiws/blob/main/docs/adr/0004-tachyon-native-engine.md) and [platform definitions](https://github.com/farbenbuilds/ventiws/blob/main/src/builds/platforms.zig) explain the design.

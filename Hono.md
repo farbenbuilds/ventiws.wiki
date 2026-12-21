@@ -9,8 +9,8 @@ The example uses these package versions.
 
 - `hono` `^5.0.3`
 - `@hono/node-server` `^2.1.13`
-- `ventiws` `latest` (resolved to `1.0.0-rc.6` during verification)
-- `typescript` `^7.0.2`, `@types/node` `^26.6.4`
+- `ventiws` `latest` (resolved to `1.0.0-rc.9` during verification)
+- `typescript` `^7.1.2`, `@types/node` `^26.6.12`
 - Node.js `>=22.18.0`
 
 `examples/hono-ventiws/index.ts`:
@@ -82,5 +82,5 @@ Buffer. Socket tests shut the server down after each test. The `.smoke.ts`
 suffix keeps the standalone example out of the repository's root Vitest
 discovery.
 
-The five smoke checks and typecheck passed with `ventiws@1.0.0-rc.6`.
+The five smoke checks and typecheck passed with `ventiws@1.0.0-rc.9`.
 The example tracks `latest`, so a fresh install may resolve a newer release.

@@ -1,6 +1,6 @@
 # Logging
 
-ventiws includes a process-wide development logger. It starts enabled in rc.6. The quickest way to interpret the output is to run the [loopback example](https://github.com/farbenbuilds/ventiws/wiki/Getting-Started) once with logging enabled and once with it disabled.
+ventiws includes a process-wide development logger. It starts enabled by default. The quickest way to interpret the output is to run the [loopback example](https://github.com/farbenbuilds/ventiws/wiki/Getting-Started) once with logging enabled and once with it disabled.
 
 ## Read an exchange
 

@@ -4,7 +4,7 @@ Use a checkout when changing ventiws itself. Use an isolated example when checki
 
 ## Prepare the checkout
 
-1. Open a development shell with `nix develop` or `nix develop .#musl` for the musl shell. The checkout's flake defines the toolchain. The rc.6 source uses Zig 0.16.0. A migration worktree may have another pin.
+1. Open a development shell with `nix develop` or `nix develop .#musl` for the musl shell. The checkout's flake defines the toolchain. The current tree uses Zig 0.17.1, upstream `napi-zig` pinned to the `zig-0.17` branch commit, and `nixos-unstable` with zig-overlay in `flake.nix`.
 2. Run `pnpm install --frozen-lockfile` and `pnpm build`. The first native build can be lengthy. Retain the generated native caches across incremental builds.
 3. Confirm which artifact your test loads. The codec is published. The additional development addon exercises the native engine path.
 4. Read the [architecture](https://github.com/farbenbuilds/ventiws/blob/main/CODEBASE.md), [coding conventions](https://github.com/farbenbuilds/ventiws/blob/main/CODING_CONVENTION.md) and the [test ownership guide](https://github.com/farbenbuilds/ventiws/blob/main/tests/README.md) for the subsystem you are changing.
@@ -40,7 +40,7 @@ Describe the observable change, evidence, compatibility impact and unresolved ri
 
 Check the affected workspace before reviewing the lockfile. A root dependency change needs a frozen installation and the repository checks. An example dependency change needs an installation and smoke test inside that example. For workflow changes, inspect the action permissions, inputs and outputs.
 
-The configuration assigns updates to Coder-Blue and applies `release:skip`. Check the labels before merging. After a security fix lands, confirm that GitHub marked the alert fixed. [PR #84](https://github.com/farbenbuilds/ventiws/pull/84) updated the Vite development dependency to 8.3.7 through the root lockfile.
+The configuration assigns updates to Coder-Blue and applies `release:skip` plus `dependencies` (and `javascript` for npm packages). Check the labels before merging. After a security fix lands, confirm that GitHub marked the alert fixed. [PR #84](https://github.com/farbenbuilds/ventiws/pull/84) updated the Vite development dependency to 8.3.7 through the root lockfile.
 
 ## Coordinate an agent-assisted change
 

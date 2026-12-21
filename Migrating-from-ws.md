@@ -25,6 +25,6 @@ Start with a route you can replay locally. Use the same server options, message 
 - A socket accepted by the server has an empty `url` string. Read the request URL from the connection callback when routing.
 - A negative or nonnumeric `closeTimeout` is rejected during construction. Validate configuration before starting listeners.
 - Some errors share a code with `ws` while using different wording. Compare `error.code` and the close event independently.
-- Compression uses independent messages. Review [Compression](https://github.com/farbenbuilds/ventiws/wiki/Compression) if a peer insists on context takeover or a smaller server window.
+- Compression uses independent messages. Review [Compression](https://github.com/farbenbuilds/ventiws/wiki/Compression) if a peer insists on context takeover; every legal 8..15-bit compression window is supported.
 
 The [migration notes](https://github.com/farbenbuilds/ventiws/blob/main/docs/migrating.md) and [compatibility matrix](https://github.com/farbenbuilds/ventiws/blob/main/COMPATIBILITY.md) cover more edge cases. Retain a rollback path until the actual deployment image has loaded its binding and completed the exchange.
