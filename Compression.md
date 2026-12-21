@@ -2,6 +2,12 @@
 
 WebSocket compression begins during the HTTP upgrade. A client offers `permessage-deflate`, the server decides whether to accept it, and each eligible message can then be compressed. The three stages are independent.
 
+## Which native implementation runs?
+
+The published rc.6 package loads the codec addon. Its [compression wrapper](https://github.com/farbenbuilds/ventiws/blob/v1.0.0-rc.6/src/engine/codec/compression.zig) calls libdeflate directly. Node handles the HTTP upgrade and the socket. The addon handles compression and decompression.
+
+The Tachyon migration is under development. A test of the development server exercises a different path from a test of the public package. To check what users receive, build the codec-only addon and exercise the public client and server against an independent peer such as `ws`. Check the negotiated parameters, decoded bytes and close behavior for messages over the configured limit.
+
 ## Defaults and negotiation
 
 The public client offers compression by default. The public server defaults to disabled. Enable `perMessageDeflate` on the server for a negotiated exchange. After `open`, inspect `extensions` on both ends before drawing conclusions from message sizes.
