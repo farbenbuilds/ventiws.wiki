@@ -34,6 +34,14 @@ Run `pnpm typecheck`, `pnpm test` and the relevant [specialized suites](https://
 
 Describe the observable change, evidence, compatibility impact and unresolved risks in the PR. Assign an owner, choose topic labels and confirm the intended release label. The repository's [contributor guide](https://github.com/farbenbuilds/ventiws/blob/main/CONTRIBUTE.md) and [automation guide](https://github.com/farbenbuilds/ventiws/blob/main/CI_CD_PIPELINE.md) govern release and publication.
 
+## Review dependency updates
+
+[Dependabot](https://github.com/farbenbuilds/ventiws/blob/main/.github/dependabot.yml) checks GitHub Actions, the root pnpm project and each of the five standalone examples on Mondays at 06:00 UTC. Minor and patch versions are grouped within each configured project. Security updates can arrive outside the weekly schedule.
+
+Check the affected workspace before reviewing the lockfile. A root dependency change needs a frozen installation and the repository checks. An example dependency change needs an installation and smoke test inside that example. For workflow changes, inspect the action permissions, inputs and outputs.
+
+The configuration assigns updates to Coder-Blue and applies `release:skip`. Check the labels before merging. After a security fix lands, confirm that GitHub marked the alert fixed. [PR #84](https://github.com/farbenbuilds/ventiws/pull/84) updated the Vite development dependency to 8.3.7 through the root lockfile.
+
 ## Keep the wiki current
 
 After every update, compare the affected guides with the merged behavior. Refresh instructions, examples, error descriptions and platform tables where needed. Verify the rendered links and commands. Label development-only material explicitly. A planned dependency migration belongs in a change proposal until the code and release support it.
