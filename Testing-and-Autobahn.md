@@ -19,6 +19,14 @@ The standalone Hono checks use Node's test runner. Their `.smoke.ts` suffix keep
 
 Reduce the behavior to a single observable difference. For a fragmented UTF-8 bug, split one multibyte character across reads and assert the delivered message. Add a malformed sequence and assert its error and close code. Check that the test fails for the intended reason before changing implementation. Finish with the focused test and then the broader suites.
 
+## Reproduce a fragment policy failure
+
+The public server defaults to 16,384 fragments per message. A 4 MiB message split into 64-byte frames needs 65,536 data frames. A sender can also finish with an empty continuation. If the server closes with 1008, check the number of fragments as well as the payload length. Increasing the payload allowance alone leaves the fragment policy in force.
+
+The [public echo target in PR #83](https://github.com/farbenbuilds/ventiws/blob/2e90b2dbd57fad3aa3e028bea4d0516d8b7fdc14/tests/autobahn/echo-server.mjs) opts into 65,537 fragments. That branch keeps the default and raises the compiled ceiling. Setting `maxFragments: 0` selects the compiled ceiling. A release built with the older 16,384 ceiling cannot opt into a higher count.
+
+The [action run](https://github.com/farbenbuilds/ventiws/actions/runs/50764031515) splits the suite across four reports. Check the individual totals against 301 core cases, 90 in group 12, 54 in groups 13.1 through 13.3 and 72 in groups 13.4 through 13.7. A missing report or a container exit with zero cases leaves coverage incomplete.
+
 ## Read a conformance report
 
 Autobahn sends protocol cases to a WebSocket endpoint. Always identify the endpoint, payload bound, case selection and recorded commit before comparing runs. In this repository the historical development endpoint has a 65,536-byte limit. Certain large cases exercise that limit before the suite can evaluate the intended behavior.
