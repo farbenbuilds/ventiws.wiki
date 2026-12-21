@@ -2,7 +2,7 @@
 
 ventiws connects a Node.js WebSocket application to a native Zig frame codec. It exposes a familiar `ws` API. Node owns the network connection, so existing HTTP routing, TLS configuration, request objects and upgrade listeners still matter.
 
-**Version covered: 1.0.0-rc.9.** The examples follow the main branch. The package is a release candidate. A development build also includes an experimental native server. Its limits and test results describe a different path from the one installed by application users.
+**Version covered: 1.0.0-rc.10.** The examples follow the main branch. The package is a release candidate. A development build also includes an experimental native server. Its limits and test results describe a different path from the one installed by application users.
 
 ## Choose a starting point
 

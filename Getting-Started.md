@@ -6,7 +6,7 @@ The shortest way to verify an installation is a complete exchange. A successful 
 
 For the standalone Node examples, use Node.js 22.18 or newer and pnpm. These examples execute TypeScript directly. Applications that bundle or transpile their own source have a separate build step.
 
-The published package selects a native binding for Linux x64 with glibc or musl, Linux arm64 with glibc, or macOS x64 or arm64. Check the runtime where the application will actually run. A macOS laptop and an Alpine container need different bindings.
+The published package selects a native binding for Linux x64 with glibc or musl, Linux arm64 with glibc, macOS x64 or arm64, or Windows x64. The Windows x64 addon is bundled inside the main `ventiws` package rather than installed as a separate `@ventiws/binding-*` package. Check the runtime where the application will actually run. A macOS laptop, a Windows host and an Alpine container need different artifacts.
 
 ## Run the loopback example
 

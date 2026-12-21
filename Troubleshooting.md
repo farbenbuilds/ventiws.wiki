@@ -5,8 +5,8 @@ Find the last successful step before changing options. An installation problem, 
 ## The package installs but the first connection fails
 
 1. Record the installed version with `pnpm list ventiws` in the application workspace.
-2. Check the actual runtime platform, architecture and Linux libc. Compare them with the [binding matrix](https://github.com/farbenbuilds/ventiws/wiki/Native-Bindings-and-Architecture).
-3. Check that optional dependencies were installed and that the matching platform package is present in the deployed image. Reinstall inside the target environment when moving between systems.
+2. Check the actual runtime platform, architecture and Linux libc. Compare them with the [binding matrix](https://github.com/farbenbuilds/ventiws/wiki/Native-Bindings-and-Architecture); macOS and Windows x64 have no libc selector.
+3. Check that optional dependencies were installed and that the matching platform package is present in the deployed image. On Windows x64 the addon is bundled at `dist/ventiws-win32-x64.node` inside `ventiws`, so a broken or missing copy needs a reinstall. Reinstall inside the target environment when moving between systems.
 4. If a checkout is being tested, run `pnpm build`. If a standalone example is being tested, confirm whether it resolves the published version or your checkout.
 
 An unsupported target needs a supported deployment environment. Raising a message limit or changing the URL cannot repair a missing addon.

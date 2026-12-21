@@ -22,6 +22,10 @@ The public comparison divides ventiws throughput by `ws` throughput at the same 
 
 A missing row is a measurement failure. Check that `dist` exists and the binding loads before investigating performance. Avoid averaging missing samples as zero. Compare both latency and throughput, especially when moving between small control messages and larger binary payloads.
 
+## Current rc.10 measurement
+
+Combined with the rc.10 codec cleanup and hot-path work, a local contract run against pinned `ws` 8.23.3 measured the public `ventiws` leg at 1.065x at 64 B, 1.111x at 1 KiB, 1.340x at 16 KiB and 1.358x at 32 KiB (200,000 round trips, three repeats, Node 24.21.0, linux/x64, AMD Ryzen AI 7 350). The host was not quiet and the 64 B sample spread exceeded 10 percent, so treat these as local validation evidence rather than a durable record; trusted runs on `main` publish the versioned history to the `benchmark-data` branch. This is a measured improvement over `ws`, not a 10x claim.
+
 ## Measure size separately
 
 Compare like-for-like release artifacts for the same target. A development checkout contains native caches, an experimental engine addon and TypeScript build output that are absent from a consumer installation. Report addon bytes, package download size and runtime memory as separate quantities.

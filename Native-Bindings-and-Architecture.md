@@ -5,7 +5,7 @@ This page describes the current package. A contributor checkout can build two na
 ## Follow a received message
 
 1. Node accepts a TCP or TLS connection and parses the HTTP request. The TypeScript compatibility layer decides how to upgrade it.
-2. After upgrade, Node supplies byte chunks. The codec preserves parsing state across reads and validates WebSocket framing, masking and message limits.
+2. After upgrade, Node supplies byte chunks. The codec preserves parsing state across reads, validates WebSocket framing, masking and message limits, and delegates UTF-8 validation and masking to pinned Tachyon/zslay primitives.
 3. Completed payloads cross the Node-API boundary. The TypeScript layer selects the requested binary representation and dispatches the public event.
 4. A reply travels through send validation and encoding, then the Node transport writes the encoded bytes.
 
@@ -15,8 +15,8 @@ This division lets application code keep Node request objects, TLS settings and 
 
 | Artifact | Where it runs | What it exercises |
 | --- | --- | --- |
-| `ventiws.node` | Published platform binding and local builds | Tachyon-backed codec used by the public client and server; 371,256 bytes / 362.6 KiB (ReleaseSafe x86_64-linux) |
-| `ventiws-engine.node` | Development checkout | Tachyon-backed native listener, connection handling, event queues and socket operations used by engine tests and benchmarks; 5,515,088 bytes / 5.26 MiB |
+| `ventiws.node` | Published platform binding and local builds | Tachyon-backed codec used by the public client and server; 371,952 bytes / 363.2 KiB (ReleaseSafe x86_64-linux). Windows x64 carries the same codec as `dist/ventiws-win32-x64.node` inside the main `ventiws` package. |
+| `ventiws-engine.node` | Development checkout | Tachyon-backed native listener, connection handling, event queues and socket operations used by engine tests and benchmarks; 5,513,776 bytes / 5.26 MiB |
 
 The release build excludes the development engine. A successful public import is insufficient evidence that the experimental listener works, and a native benchmark cannot establish the throughput of the public API.
 
@@ -43,7 +43,8 @@ For `maxPayload` and `maxFragments`, zero selects the compiled ceiling. For `max
 | Linux arm64 glibc | `@ventiws/binding-linux-arm64-gnu` |
 | macOS Intel | `@ventiws/binding-darwin-x64` |
 | macOS Apple silicon | `@ventiws/binding-darwin-arm64` |
+| Windows x64 | `ventiws` (bundled `dist/ventiws-win32-x64.node`) |
 
-Install dependencies for the target operating system, architecture and libc. Copying a host's native dependencies into an unrelated image can select the wrong binary. Windows and Linux arm64 musl are outside this release matrix.
+Install dependencies for the target operating system, architecture and libc. Copying a host's native dependencies into an unrelated image can select the wrong binary. Windows x64 is built and smoke-tested on a native `windows-2025` publish shard and bundled into the main package, so it adds no new npm package or trusted publisher. Linux arm64 musl remains outside this release matrix; the development engine route compiles on Windows and is runtime-tested on Linux.
 
 The [transport decision](https://github.com/farbenbuilds/ventiws/blob/main/docs/adr/0001-transport-and-framing-ownership.md), [public addon decision](https://github.com/farbenbuilds/ventiws/blob/main/docs/adr/0003-codec-only-public-addon.md), [Tachyon migration decision](https://github.com/farbenbuilds/ventiws/blob/main/docs/adr/0004-tachyon-native-engine.md) and [platform definitions](https://github.com/farbenbuilds/ventiws/blob/main/src/builds/platforms.zig) explain the design.

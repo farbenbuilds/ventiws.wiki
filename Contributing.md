@@ -6,7 +6,7 @@ Use a checkout when changing ventiws itself. Use an isolated example when checki
 
 1. Open a development shell with `nix develop` or `nix develop .#musl` for the musl shell. The checkout's flake defines the toolchain. The current tree uses Zig 0.17.1, upstream `napi-zig` pinned to the `zig-0.17` branch commit, and `nixos-unstable` with zig-overlay in `flake.nix`.
 2. Run `pnpm install --frozen-lockfile` and `pnpm build`. The first native build can be lengthy. Retain the generated native caches across incremental builds.
-3. Confirm which artifact your test loads. The codec is published. The additional development addon exercises the native engine path.
+3. Confirm which artifact your test loads. The codec is published per platform, with Windows x64's addon bundled in the main `ventiws` package as `dist/ventiws-win32-x64.node`. The additional development addon exercises the native engine path.
 4. Read the [architecture](https://github.com/farbenbuilds/ventiws/blob/main/CODEBASE.md), [coding conventions](https://github.com/farbenbuilds/ventiws/blob/main/CODING_CONVENTION.md) and the [test ownership guide](https://github.com/farbenbuilds/ventiws/blob/main/tests/README.md) for the subsystem you are changing.
 
 ## Decide where to work
