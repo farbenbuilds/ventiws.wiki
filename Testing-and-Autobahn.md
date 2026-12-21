@@ -34,8 +34,8 @@ Autobahn sends protocol cases to a WebSocket endpoint. Always identify the endpo
 | Category | Count | Interpretation |
 | --- | ---: | --- |
 | Selected | 517 | Cases across the four matrix jobs |
-| Passed | 507 | Strict pass under the action classifier |
-| Non-strict | 7 | Core cases accepted by `fail-on: failed`: 3.2, 3.3, 4.1.3, 4.1.4, 4.2.3, 4.2.4 and 5.15 |
+| Passed | 505 | Strict pass under the action classifier |
+| Non-strict | 9 | Core cases accepted by `fail-on: failed`: 3.2, 3.3, 4.1.3, 4.1.4, 4.2.3, 4.2.4, 5.15, 6.4.2 and 6.4.4 |
 | Informational | 3 | Core cases reported without a pass or fail verdict |
 | Failed | 0 | No failed cases |
 
